@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1021" />
+      <stop offset="50%" stop-color="#141b33" />
+      <stop offset="100%" stop-color="#1a1033" />
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#e0e7ff" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="16" fill="url(#grid)" />
+
+  <!-- Animated Glowing Orbs (Background) -->
+  <circle cx="220" cy="140" r="180" fill="url(#orb1)">
+    <animate attributeName="cx" values="220;270;220" dur="9s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="140;110;140" dur="9s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="960" cy="180" r="200" fill="url(#orb2)">
+    <animate attributeName="cx" values="960;910;960" dur="11s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="180;210;180" dur="11s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Animated Telemetry / Heartbeat Line (Background) -->
+  <path d="M 0 265 L 180 265 L 210 245 L 235 282 L 260 230 L 285 265 L 520 265 L 550 250 L 570 278 L 595 240 L 615 265 L 880 265 L 910 242 L 935 280 L 960 235 L 985 265 L 1200 265"
+        fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="14 8">
+    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.5s" repeatCount="indefinite" />
+  </path>
+
+  <!-- Floating Status Dots (Background) -->
+  <circle cx="140" cy="70" r="3" fill="#a78bfa" opacity="0.6">
+    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1050" cy="75" r="3.5" fill="#22d3ee" opacity="0.6">
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1090" cy="235" r="2.5" fill="#f472b6" opacity="0.6">
+    <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Foreground: Title & Subtitle (Always on top) -->
+  <g id="foreground-text">
+    <rect x="415" y="48" width="370" height="30" rx="15" fill="#1e293b" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1" />
+    <text x="600" y="68" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#7dd3fc" letter-spacing="1.2">
+      OBSERVABILITY • CRASH REPORTING • APM
+    </text>
+
+    <text x="600" y="145" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="46" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.5">
+      Awesome Application Error Tracking
+    </text>
+
+    <text x="600" y="190" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1">
+      Curated Open-Source &amp; SaaS Error Monitoring, Session Replay &amp; Exception Tracking
+    </text>
+  </g>
+</svg>
